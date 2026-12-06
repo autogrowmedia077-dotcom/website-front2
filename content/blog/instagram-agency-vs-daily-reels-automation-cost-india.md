@@ -5,7 +5,7 @@ category: Instagram Strategy
 datePublished: 2026-12-06
 dateModified: 2026-12-06
 image: /images/blog/reels-cost-comparison-1280x720.jpg
-imageAlt: Indian café owner reviewing smartphone content schedule at a sunlit counter
+imageAlt: Indian artisan arranging packaged coffee bags and fresh pastries on a rustic café counter while a smartphone on a tripod records
 cta: false
 ---
 
