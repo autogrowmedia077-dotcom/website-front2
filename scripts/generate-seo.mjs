@@ -35,7 +35,7 @@ const css = `
 header.nav{position:sticky;top:0;z-index:40;background:rgba(16,16,20,.96);border-bottom:1px solid var(--line)}.nav-in{display:flex;align-items:center;justify-content:space-between;min-height:66px;gap:14px}.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.03em;text-decoration:none;font-family:Sora,Inter,sans-serif}.logo-mark{width:34px;height:34px;border-radius:11px;background:var(--orange);display:flex;align-items:flex-end;justify-content:center;gap:3px;padding-bottom:8px;flex:none}.logo-mark i{display:block;width:4px;background:#fff;border-radius:2px}.logo-mark i:nth-child(1){height:6px}.logo-mark i:nth-child(2){height:10px}.logo-mark i:nth-child(3){height:15px}.logo em{font-style:normal;color:var(--orange)}.nav-links{display:none;gap:24px;font-size:14px;color:var(--mut);font-weight:600}.nav-links a{text-decoration:none}.nav-links a:hover,.nav-links a[aria-current="page"]{color:var(--ink)}@media(min-width:760px){.nav-links{display:flex}}
 .btn{display:inline-flex;align-items:center;justify-content:center;background:var(--orange);color:#fff;font-weight:800;font-size:14px;padding:0 18px;min-height:44px;border-radius:999px;text-decoration:none;white-space:nowrap}.btn:hover{background:var(--orange-d)}
 main{padding:42px 0 72px}.eyebrow{display:inline-block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;margin-bottom:14px;background:var(--ink);color:#101014;padding:6px 12px;border-radius:999px}h1,h2,h3{font-family:Sora,Inter,system-ui,sans-serif;line-height:1.08;letter-spacing:-.03em}h1{font-size:clamp(36px,7vw,64px);margin:0 0 18px}h2{font-size:clamp(26px,4vw,36px);margin:38px 0 12px}h3{font-size:21px;margin:28px 0 8px}p{margin:0 0 18px}.lead{font-size:19px;color:var(--mut);max-width:760px}.meta{color:var(--mut);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 16px;margin:18px 0 28px}.badge{display:inline-block;background:var(--blue);color:#fff;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
-.hero-img,.card img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--panel)}.hero-img{border-radius:26px;margin:28px 0 36px}.article{max-width:780px;margin:0 auto}.article p,.article li{font-size:17px}.article ul{padding-left:22px;margin:0 0 22px}.article li{margin:7px 0}.article a{color:#ffb4a2;font-weight:600}
+.hero-img,.card img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--panel)}.hero-img{border-radius:26px;margin:28px 0 36px}.article{max-width:780px;margin:0 auto}.article p,.article li{font-size:17px}.article ul{padding-left:22px;margin:0 0 22px}.article li{margin:7px 0}.article a{color:#ffb4a2;font-weight:600}.article blockquote{margin:30px 0;padding:22px 24px;background:var(--panel);border-left:5px solid var(--orange);border-radius:18px}.article blockquote p{margin:0}.article hr{border:0;border-top:1px solid var(--line);margin:34px 0}
 .cards{display:grid;gap:22px;margin-top:34px}@media(min-width:760px){.cards{grid-template-columns:repeat(2,1fr)}}.card{background:var(--panel);border-radius:26px;overflow:hidden}.card-body{padding:22px}.card h2{font-size:25px;margin:14px 0 10px}.card h2 a{text-decoration:none}.card p{color:var(--mut);font-size:16px}.card .meta{margin:14px 0 0}
 .cta{background:var(--blue);border-radius:26px;padding:28px;margin:38px 0;color:#fff}.cta h2{margin:0 0 10px;font-size:28px}.cta p{color:rgba(255,255,255,.9)}.cta .btn{background:#fff;color:#101014}
 .page{max-width:820px;margin:0 auto}.page li{margin:8px 0}.page a{color:#ffb4a2;font-weight:600}.updated{color:var(--mut);font-size:14px;margin-bottom:28px}
@@ -113,6 +113,7 @@ ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script
 function inlineMarkdown(text) {
   return escapeHtml(text)
     .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/(^|[^*])\*([^*]+)\*/g, "$1<em>$2</em>")
     .replace(/\[(.+?)\]\((https?:\/\/[^)]+|\/[^)]*)\)/g, '<a href="$2">$1</a>');
 }
 
@@ -134,6 +135,8 @@ function markdownBlocks(markdown) {
     if (!line) { flushParagraph(); flushList(); continue; }
     if (line.startsWith("## ")) { flushParagraph(); flushList(); blocks.push(`<h2>${inlineMarkdown(line.slice(3))}</h2>`); continue; }
     if (line.startsWith("### ")) { flushParagraph(); flushList(); blocks.push(`<h3>${inlineMarkdown(line.slice(4))}</h3>`); continue; }
+    if (line === "---") { flushParagraph(); flushList(); blocks.push("<hr>"); continue; }
+    if (line.startsWith("> ")) { flushParagraph(); flushList(); blocks.push(`<blockquote><p>${inlineMarkdown(line.slice(2))}</p></blockquote>`); continue; }
     if (line.startsWith("- ")) { flushParagraph(); list.push(line.slice(2)); continue; }
     flushList();
     paragraph.push(line);
@@ -173,8 +176,10 @@ const posts = readdirSync(postsDir)
 for (const post of posts) {
   const canonicalPath = `/blog/${post.slug}/`;
   const blocks = markdownBlocks(post.body);
-  const insertAt = Math.max(3, Math.floor(blocks.length * 0.45));
-  blocks.splice(insertAt, 0, cta("Want daily reels without daily work?"));
+  if (post.cta !== "false") {
+    const insertAt = Math.max(3, Math.floor(blocks.length * 0.45));
+    blocks.splice(insertAt, 0, cta("Want daily reels without daily work?"));
+  }
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -194,7 +199,7 @@ for (const post of posts) {
 <div class="meta"><span>By AutoGrow Media Team</span><span>Published ${formatDate(post.datePublished)}</span><span>Updated ${formatDate(post.dateModified)}</span><span>${post.readingTime} min read</span></div>
 <img class="hero-img" src="${post.image}" alt="${escapeHtml(post.imageAlt)}" width="1280" height="720" fetchpriority="high" decoding="async">
 ${blocks.join("\n")}
-${cta("Keep your Instagram active every day")}
+${post.cta === "false" ? "" : cta("Keep your Instagram active every day")}
 </article>`;
   write(path.join(publicDir, "blog", post.slug, "index.html"), layout({
     title: `${post.title} | AutoGrow Media Blog`,
