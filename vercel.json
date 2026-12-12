@@ -1,21 +1,185 @@
 {
   "version": 2,
   "builds": [
-    { "src": "package.json", "use": "@vercel/static-build", "config": { "distDir": "dist" } }
+    {
+      "src": "package.json",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "dist"
+      }
+    }
   ],
   "redirects": [
-    { "source": "/", "destination": "https://autogrowmedia.in/", "statusCode": 301 },
-    { "source": "/(.*)", "destination": "https://autogrowmedia.in/", "statusCode": 301 }
+    {
+      "source": "/blog",
+      "destination": "https://autogrowmedia.in/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/",
+      "destination": "https://autogrowmedia.in/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog.html",
+      "destination": "https://autogrowmedia.in/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/instagram-agency-vs-daily-reels-automation-cost-india",
+      "destination": "https://autogrowmedia.in/blog/instagram-agency-vs-daily-reels-automation-cost-india/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/instagram-agency-vs-daily-reels-automation-cost-india/",
+      "destination": "https://autogrowmedia.in/blog/instagram-agency-vs-daily-reels-automation-cost-india/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/instagram-agency-vs-daily-reels-automation-cost-india.html",
+      "destination": "https://autogrowmedia.in/blog/instagram-agency-vs-daily-reels-automation-cost-india/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/instagram-consistency-local-business-2027-playbook",
+      "destination": "https://autogrowmedia.in/blog/instagram-consistency-local-business-2027-playbook/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/instagram-consistency-local-business-2027-playbook/",
+      "destination": "https://autogrowmedia.in/blog/instagram-consistency-local-business-2027-playbook/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/instagram-consistency-local-business-2027-playbook.html",
+      "destination": "https://autogrowmedia.in/blog/instagram-consistency-local-business-2027-playbook/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/instagram-reels-daily-posting-local-business-guide",
+      "destination": "https://autogrowmedia.in/blog/instagram-reels-daily-posting-local-business-guide/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/instagram-reels-daily-posting-local-business-guide/",
+      "destination": "https://autogrowmedia.in/blog/instagram-reels-daily-posting-local-business-guide/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/instagram-reels-daily-posting-local-business-guide.html",
+      "destination": "https://autogrowmedia.in/blog/instagram-reels-daily-posting-local-business-guide/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pricing",
+      "destination": "https://autogrowmedia.in/pricing/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pricing/",
+      "destination": "https://autogrowmedia.in/pricing/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pricing.html",
+      "destination": "https://autogrowmedia.in/pricing/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about",
+      "destination": "https://autogrowmedia.in/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/",
+      "destination": "https://autogrowmedia.in/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about.html",
+      "destination": "https://autogrowmedia.in/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/terms",
+      "destination": "https://autogrowmedia.in/terms/",
+      "statusCode": 301
+    },
+    {
+      "source": "/terms/",
+      "destination": "https://autogrowmedia.in/terms/",
+      "statusCode": 301
+    },
+    {
+      "source": "/terms.html",
+      "destination": "https://autogrowmedia.in/terms/",
+      "statusCode": 301
+    },
+    {
+      "source": "/privacy",
+      "destination": "https://autogrowmedia.in/privacy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/privacy/",
+      "destination": "https://autogrowmedia.in/privacy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/privacy.html",
+      "destination": "https://autogrowmedia.in/privacy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/refund",
+      "destination": "https://autogrowmedia.in/refund/",
+      "statusCode": 301
+    },
+    {
+      "source": "/refund/",
+      "destination": "https://autogrowmedia.in/refund/",
+      "statusCode": 301
+    },
+    {
+      "source": "/refund.html",
+      "destination": "https://autogrowmedia.in/refund/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "destination": "https://autogrowmedia.in/",
+      "statusCode": 301
+    },
+    {
+      "source": "/(.*)",
+      "destination": "https://autogrowmedia.in/",
+      "statusCode": 301
+    }
   ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
-        { "key": "X-XSS-Protection", "value": "0" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "X-XSS-Protection",
+          "value": "0"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
       ]
     }
   ]
